@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Datenschutzerklärung / Privacy Policy für SwapTetris (com.superswaptetris.app)">
+  <meta name="description" content="Datenschutzerklärung / Privacy Policy für SwapTetris: Match 3 Puzzle (com.swaptetris.app)">
   <meta name="theme-color" content="#080D1C">
-  <title>Datenschutz / Privacy Policy – SwapTetris</title>
+  <title>Datenschutzerklärung / Privacy Policy – SwapTetris: Match 3 Puzzle</title>
   <style>
     :root {
       --bg: #080d1c;
@@ -30,6 +30,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       position: sticky;
       top: 0;
     }
@@ -39,44 +40,56 @@
       font-size: 1.1rem;
     }
     .brand span { color: var(--accent); }
-    button.lang-btn {
+    nav {
+      display: flex;
+      gap: 8px;
+    }
+    nav a {
       background: transparent;
       color: var(--accent);
       border: 1px solid var(--accent);
       border-radius: 8px;
-      padding: 6px 14px;
+      padding: 5px 12px;
       font-weight: 800;
-      cursor: pointer;
+      font-size: 0.85rem;
+      text-decoration: none;
     }
     main {
       max-width: 780px;
       margin: 0 auto;
       padding: 32px 20px 64px;
     }
-    h1 { margin-top: 0; font-size: 1.8rem; }
-    h2 { color: var(--accent); margin-top: 28px; font-size: 1.2rem; }
+    h1 { margin-top: 0; font-size: 1.75rem; }
+    h2 { color: var(--accent); margin-top: 28px; font-size: 1.18rem; }
     h3 { margin-top: 18px; font-size: 1rem; color: #fff; }
     p, li { color: var(--muted); }
-    .meta { font-size: 0.85rem; color: #73819b; margin-top: 28px; }
-    .hidden { display: none; }
+    hr {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 48px 0;
+    }
+    .meta { font-size: 0.85rem; color: #73819b; margin-top: 24px; }
     a { color: var(--accent); }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">SWAP<span>TETRIS</span></div>
-    <button id="toggle-lang" class="lang-btn" type="button">EN</button>
+    <nav aria-label="Sprache / Language">
+      <a href="#deutsch">DE</a>
+      <a href="#english">EN</a>
+    </nav>
   </header>
 
   <main>
-    <article id="content-de">
-      <h1>Datenschutzerklärung für SwapTetris</h1>
-      <p>Bei SwapTetris schätzen wir deine Privatsphäre und setzen konsequent auf Datensparsamkeit. Diese Datenschutzerklärung erläutert transparent, welche Daten bei der Nutzung der App (<code>com.superswaptetris.app</code>) verarbeitet werden und welche Rechte dir zustehen.</p>
+    <article id="deutsch" lang="de">
+      <h1>Datenschutzerklärung – SwapTetris: Match 3 Puzzle</h1>
+      <p>Bei <strong>SwapTetris: Match 3 Puzzle</strong> (Paketname: <code>com.swaptetris.app</code>) schätzen wir deine Privatsphäre und setzen konsequent auf Datensparsamkeit. Diese Datenschutzerklärung erläutert transparent, welche Daten bei der Nutzung der App verarbeitet werden und welche Rechte dir zustehen.</p>
 
       <h2>1. Grundsätze der Datenverarbeitung</h2>
       <p>SwapTetris benötigt kein Benutzerkonto, betreibt keine eigenen Spielserver und verzichtet vollständig auf Werbung und Analyse-Tracker.</p>
       <ul>
-        <li><strong>Datensparsamkeit:</strong> Spielstände und Einstellungen werden ausschließlich lokal auf deinem Gerät gespeichert.</li>
+        <li><strong>Datensparsamkeit:</strong> Spielstände, Story-/Puzzle-Fortschritt und Einstellungen werden ausschließlich lokal auf deinem Gerät gespeichert.</li>
         <li><strong>Kein Verkauf von Daten:</strong> Es werden keine personenbezogenen Daten verkauft, vermietet oder zu Werbezwecken weitergegeben.</li>
         <li><strong>Keine Tracking-SDKs:</strong> Es sind keine Analyse-, Marketing- oder Werbe-SDKs eingebunden.</li>
       </ul>
@@ -84,8 +97,8 @@
       <h2>2. Lokal gespeicherte Daten</h2>
       <p>SwapTetris speichert folgende Daten ausschließlich lokal auf deinem Gerät (SharedPreferences):</p>
       <ul>
-        <li>Lokale Highscores</li>
-        <li>Spieleinstellungen (Stapeltempo, Paneltypen, direktes Wischen, gewählte Sprache)</li>
+        <li>Lokale Highscores sowie Fortschritt &amp; Sterne im Story- und Puzzle-Modus</li>
+        <li>Spieleinstellungen (Stapeltempo, Paneltypen, direktes Wischen, gewählte Sprache, Tutorial-Status)</li>
         <li>Benutzerdefinierte Tastenbelegungen für Spieler 1 und Spieler 2</li>
       </ul>
       <p>Diese Daten verlassen dein Gerät nicht und werden nicht mit externen Servern synchronisiert.</p>
@@ -98,10 +111,10 @@
       <p>Im lokalen Mehrspielermodus kommuniziert die App direkt per TCP/UDP innerhalb deines lokalen WLANs bzw. mobilen Hotspots. Der von dir gewählte Raumname und deine lokale IP-Adresse werden ausschließlich im lokalen Netzwerk zur Raumsuche ausgetauscht.</p>
 
       <h3>Online WebRTC Lobby (Peer-to-Peer)</h3>
-      <p>Für Online-Spiele baut SwapTetris eine direkte Peer-to-Peer-Verbindung (WebRTC) zwischen den Spielgeräten auf. Zur Verbindungsaufbau-Ermittlung (NAT-Traversal) kontaktiert WebRTC öffentliche STUN-Server von Google (<code>stun.l.google.com</code>, <code>stun1.l.google.com</code>), wobei technisch bedingt deine IP-Adresse übermittelt wird. Es wird kein eigener Spiel- oder Relay-Server betrieben.</p>
+      <p>Für Online-Spiele baut SwapTetris eine direkte Peer-to-Peer-Verbindung (WebRTC) zwischen den Spielgeräten auf. Zur Verbindungsermittlung (NAT-Traversal) kontaktiert WebRTC öffentliche STUN-Server von Google (<code>stun.l.google.com</code>, <code>stun1.l.google.com</code>), wobei technisch bedingt deine IP-Adresse übermittelt wird. Es wird kein eigener Spiel- oder Relay-Server betrieben.</p>
 
       <h2>4. Vertrieb über App-Stores</h2>
-      <p>SwapTetris wird über den Google Play Store bereitgestellt. Beim Herunterladen, Aktualisieren oder bei Absturzberichten auf Store-/Systemebene kann Google technische Daten gemäß seiner eigenen Datenschutzerklärung verarbeiten.</p>
+      <p>SwapTetris: Match 3 Puzzle wird über den Google Play Store bereitgestellt. Beim Herunterladen, Aktualisieren oder bei Absturzberichten auf Store-/Systemebene kann Google technische Daten gemäß seiner eigenen Datenschutzerklärung verarbeiten.</p>
 
       <h2>5. Datenlöschung &amp; Widerruf</h2>
       <ul>
@@ -113,18 +126,22 @@
       <p>Soweit technisch Daten verarbeitet werden, erfolgt dies gemäß Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der angeforderten Multiplayer-Funktion) bzw. Art. 6 Abs. 1 lit. a DSGVO (Einwilligung bei Kamerazugriff). Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch sowie Widerruf erteilter Einwilligungen.</p>
 
       <h2>7. Kontakt &amp; Verantwortlicher</h2>
-      <p>Kontakt: <a href="mailto:devrafaelj+swaptetris@gmail.com">devrafaelj+swaptetris@gmail.com</a><br>App: SwapTetris (<code>com.superswaptetris.app</code>)</p>
+      <p>Verantwortlicher / Entwickler: Rafael Janetzko<br>
+      Kontakt: <a href="mailto:devrafaelj+swaptetris@gmail.com">devrafaelj+swaptetris@gmail.com</a><br>
+      App: SwapTetris: Match 3 Puzzle (<code>com.swaptetris.app</code>)</p>
       <p class="meta">Zuletzt aktualisiert: Dezember 2026</p>
     </article>
 
-    <article id="content-en" class="hidden">
-      <h1>Privacy Policy for SwapTetris</h1>
-      <p>At SwapTetris, we value your privacy and follow strict data minimization. This Privacy Policy transparently explains what data is processed when you use the app (<code>com.superswaptetris.app</code>) and what rights you have.</p>
+    <hr>
+
+    <article id="english" lang="en">
+      <h1>Privacy Policy – SwapTetris: Match 3 Puzzle</h1>
+      <p>At <strong>SwapTetris: Match 3 Puzzle</strong> (package name: <code>com.swaptetris.app</code>), we value your privacy and follow strict data minimization. This Privacy Policy transparently explains what data is processed when you use the app and what rights you have.</p>
 
       <h2>1. Core Privacy Principles</h2>
       <p>SwapTetris requires no user account, operates no game servers of its own, and contains no ads or analytics trackers.</p>
       <ul>
-        <li><strong>Data minimization:</strong> High scores and preferences are stored strictly locally on your device.</li>
+        <li><strong>Data minimization:</strong> High scores, Story/Puzzle progress, and preferences are stored strictly locally on your device.</li>
         <li><strong>No sale of data:</strong> We never sell, rent, or share personal data for advertising purposes.</li>
         <li><strong>No tracking SDKs:</strong> No external analytics, marketing, or ad SDKs are integrated.</li>
       </ul>
@@ -132,8 +149,8 @@
       <h2>2. Locally Stored Data</h2>
       <p>SwapTetris stores the following data exclusively on your device (SharedPreferences):</p>
       <ul>
-        <li>Local high scores</li>
-        <li>Game settings (stack speed, panel types, direct swipe, selected language)</li>
+        <li>Local high scores as well as Story Mode and Puzzle Mode progress &amp; stars</li>
+        <li>Game settings (stack speed, panel types, direct swipe, selected language, tutorial status)</li>
         <li>Custom keybindings for Player 1 and Player 2</li>
       </ul>
       <p>This data never leaves your device and is not synced to any external server.</p>
@@ -149,7 +166,7 @@
       <p>For online matches, SwapTetris establishes a direct peer-to-peer (WebRTC) connection between player devices. To establish direct connectivity across routers (NAT traversal), WebRTC contacts Google public STUN servers (<code>stun.l.google.com</code>, <code>stun1.l.google.com</code>), which technically receives your IP address. No game server or TURN relay server is operated.</p>
 
       <h2>4. App Store Distribution</h2>
-      <p>SwapTetris is distributed via the Google Play Store. When downloading, updating, or reporting crashes at the OS/store level, Google may process technical data under its own privacy policy.</p>
+      <p>SwapTetris: Match 3 Puzzle is distributed via the Google Play Store. When downloading, updating, or reporting crashes at the OS/store level, Google may process technical data under its own privacy policy.</p>
 
       <h2>5. Data Deletion &amp; Revoking Permissions</h2>
       <ul>
@@ -161,24 +178,11 @@
       <p>Where technical data is processed, it is based on Art. 6(1)(b) GDPR (providing the multiplayer feature you requested) or Art. 6(1)(a) GDPR (consent when granting camera permission). You have the right to access, rectification, erasure, restriction of processing, objection, and withdrawal of consent.</p>
 
       <h2>7. Contact &amp; Controller</h2>
-      <p>Contact: <a href="mailto:devrafaelj+swaptetris@gmail.com">devrafaelj+swaptetris@gmail.com</a><br>App: SwapTetris (<code>com.superswaptetris.app</code>)</p>
+      <p>Developer / Controller: Rafael Janetzko<br>
+      Contact: <a href="mailto:devrafaelj+swaptetris@gmail.com">devrafaelj+swaptetris@gmail.com</a><br>
+      App: SwapTetris: Match 3 Puzzle (<code>com.swaptetris.app</code>)</p>
       <p class="meta">Last updated: December 2026</p>
     </article>
   </main>
-
-  <script>
-    const btn = document.getElementById('toggle-lang');
-    const de = document.getElementById('content-de');
-    const en = document.getElementById('content-en');
-    let isDe = !(navigator.language || 'de').toLowerCase().startsWith('en');
-    function render() {
-      de.classList.toggle('hidden', !isDe);
-      en.classList.toggle('hidden', isDe);
-      btn.textContent = isDe ? 'EN' : 'DE';
-      document.documentElement.lang = isDe ? 'de' : 'en';
-    }
-    btn.addEventListener('click', () => { isDe = !isDe; render(); });
-    render();
-  </script>
 </body>
 </html>
