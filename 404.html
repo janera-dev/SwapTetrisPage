@@ -1,46 +1,181 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="/SwapTetrisPage/">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="SwapTetris — an original falling-panel puzzle game.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#080D1C">
+  <meta name="description" content="SwapTetris — fast-paced Match-3 puzzle action with 60 Story & 60 Puzzle levels, Endless, Time Attack, Co-op Boss, Shared Board, 2v2 and instant online multiplayer.">
+
+  <!-- Open Graph / Social Link Preview (WhatsApp, Discord, Telegram, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SwapTetris">
+  <meta property="og:title" content="SwapTetris — Match-3 Puzzle &amp; Online Multiplayer">
+  <meta property="og:description" content="Play solo (Story, Puzzle, Endless, Time Attack, Sprint, Chaos) or join a friend's room instantly in your browser!">
+  <meta property="og:url" content="https://janera-dev.github.io/SwapTetrisPage/">
+  <meta property="og:image" content="https://janera-dev.github.io/SwapTetrisPage/og-preview.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SwapTetris — Match-3 Puzzle &amp; Online Multiplayer">
+  <meta name="twitter:description" content="Play SwapTetris solo or join a friend's multiplayer room directly in your browser!">
+  <meta name="twitter:image" content="https://janera-dev.github.io/SwapTetrisPage/og-preview.png">
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="SwapTetris">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>SwapTetris</title>
+  <title>SwapTetris — Match-3 Puzzle &amp; Multiplayer</title>
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #080D1C;
+      color: #F4F7FB;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 35%, #132040 0%, #080D1C 72%);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    #splash.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .splash-tiles {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .splash-tile {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      font-weight: 900;
+      animation: tileBounce 1.4s ease-in-out infinite;
+    }
+
+    .splash-tile.t1 {
+      background: rgba(255, 92, 114, 0.18);
+      border: 2px solid #FF5C72;
+      color: #FF5C72;
+      animation-delay: 0s;
+    }
+
+    .splash-tile.t2 {
+      background: rgba(66, 217, 232, 0.18);
+      border: 2px solid #42D9E8;
+      color: #42D9E8;
+      animation-delay: 0.18s;
+    }
+
+    .splash-tile.t3 {
+      background: rgba(255, 200, 87, 0.18);
+      border: 2px solid #FFC857;
+      color: #FFC857;
+      animation-delay: 0.36s;
+    }
+
+    .splash-title {
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 8px;
+      line-height: 1.02;
+      text-align: center;
+    }
+
+    .splash-title .accent {
+      color: #42D9E8;
+    }
+
+    .splash-bar-track {
+      margin-top: 26px;
+      width: 180px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+
+    .splash-bar-fill {
+      width: 46%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #FF5C72, #42D9E8, #FFC857);
+      animation: barSlide 1.15s ease-in-out infinite;
+    }
+
+    @keyframes tileBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes barSlide {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="splash" role="status" aria-label="Loading SwapTetris">
+    <div class="splash-tiles" aria-hidden="true">
+      <div class="splash-tile t1">&#9829;</div>
+      <div class="splash-tile t2">&#9675;</div>
+      <div class="splash-tile t3">&#9651;</div>
+    </div>
+    <div class="splash-title">
+      <div>SWAP</div>
+      <div class="accent">TETRIS</div>
+    </div>
+    <div class="splash-bar-track" aria-hidden="true">
+      <div class="splash-bar-fill"></div>
+    </div>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <script>
+    (function () {
+      function hideSplash() {
+        var el = document.getElementById('splash');
+        if (!el || el.classList.contains('hidden')) return;
+        el.classList.add('hidden');
+        setTimeout(function () {
+          if (el && el.parentNode) el.parentNode.removeChild(el);
+        }, 420);
+      }
+      window.addEventListener('flutter-first-frame', hideSplash, { once: true });
+      setTimeout(hideSplash, 15000);
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

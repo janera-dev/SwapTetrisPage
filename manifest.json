@@ -1,13 +1,61 @@
 {
-    "name": "SwapTetris",
+    "id": "./",
+    "name": "SwapTetris — Match-3 Puzzle & Multiplayer",
     "short_name": "SwapTetris",
     "start_url": ".",
+    "scope": ".",
     "display": "standalone",
     "background_color": "#080D1C",
     "theme_color": "#080D1C",
-    "description": "An original falling-panel puzzle game.",
+    "description": "Fast-paced Match-3 puzzle action with 60 Story & 60 Puzzle levels, Endless, Time Attack, Sprint, Chaos, Co-op Boss, Shared Board, 2v2 and instant online multiplayer.",
+    "categories": [
+        "games",
+        "puzzle",
+        "entertainment"
+    ],
     "orientation": "any",
     "prefer_related_applications": false,
+    "shortcuts": [
+        {
+            "name": "Daily Challenge",
+            "short_name": "Daily",
+            "description": "Play today's seeded puzzle and blitz challenge",
+            "url": "./?mode=daily",
+            "icons": [
+                {
+                    "src": "icons/Icon-192.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        },
+        {
+            "name": "Endless Mode",
+            "short_name": "Endless",
+            "description": "Jump straight into Endless Mode",
+            "url": "./?mode=endless",
+            "icons": [
+                {
+                    "src": "icons/Icon-192.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        },
+        {
+            "name": "Online Multiplayer",
+            "short_name": "Online",
+            "description": "Create or join a 6-character online multiplayer room",
+            "url": "./?mode=online",
+            "icons": [
+                {
+                    "src": "icons/Icon-192.png",
+                    "sizes": "192x192",
+                    "type": "image/png"
+                }
+            ]
+        }
+    ],
     "icons": [
         {
             "src": "icons/Icon-192.png",
